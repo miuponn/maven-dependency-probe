@@ -1,0 +1,39 @@
+# Maven Dependency Probe - Git Ignore
+
+# Generated output directories
+output/
+analysis/
+
+# Maven build artifacts
+target/
+*.jar
+*.war
+*.ear
+
+# Maven logs
+*.log
+
+# IDE files
+.vscode/
+.idea/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+
+# OS files
+.DS_Store
+Thumbs.db
+*~
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# Local configuration overrides (optional)
+# config/versions.txt
+# config/runtime-groups.yaml

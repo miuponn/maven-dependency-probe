@@ -1,0 +1,58 @@
+# Runtime Dependency Groups Configuration
+# Define patterns to categorize dependencies into logical groups
+
+groups:
+  # Group A: Transport and Networking
+  transport-networking:
+    description: "Network communication and transport layers"
+    patterns:
+      - "io\\.netty:"
+      - "org\\.jgroups:"
+      - ":.*-client-.*:"
+      - ":.*-hotrod.*:"
+    
+  # Group B: Marshalling and Serialization  
+  marshalling-serialization:
+    description: "Data serialization and marshalling"
+    patterns:
+      - "protostream:"
+      - ":.*-commons:"
+      - "jackson-core"
+      - "jackson-databind"
+      - "gson"
+      - "javassist"
+    
+  # Group C: Transactions and Spec APIs
+  transactions-specs:
+    description: "Transaction APIs and Jakarta/Java EE specs"
+    patterns:
+      - "transaction-api"
+      - "transaction:"
+      - "javax\\.cache:"
+      - "jakarta\\.cache:"
+      - "javax\\.annotation:"
+      - "jakarta\\.annotation:"
+    
+  # Group D: Logging
+  logging:
+    description: "Logging frameworks and implementations"
+    patterns:
+      - "org\\.jboss\\.logging:"
+      - "org\\.slf4j:"
+      - "log4j"
+      - "logback"
+
+# Cleanup patterns - JARs that might need removal in production
+cleanup_patterns:
+  - "jboss-transaction-api.*\\.jar"
+  - "reactive-streams-.*\\.jar"
+  - "rxjava-.*\\.jar"
+
+# Namespace tracking - patterns for javax/jakarta transition
+namespace_patterns:
+  javax:
+    - "javax\\."
+  jakarta:
+    - "jakarta\\."
+  jboss:
+    - "jboss-.*-api"
